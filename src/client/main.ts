@@ -4,6 +4,7 @@ import $ from 'jquery';
 import { ChatClient } from './chat_client';
 import { ChatView } from './chat_view';
 import { HistoryRecaller } from './history_recaller';
+import { Speech } from './speech';
 
 function getStorage(): Storage | null {
   try {
@@ -22,8 +23,14 @@ $(() => {
   const $error = $('#error');
   const historyRecaller = new HistoryRecaller();
 
-  const client = new ChatClient({ storage: getStorage() });
-  new ChatView(client, $userText, $history, $error, historyRecaller);
+  const storage = getStorage();
+  const client = new ChatClient({ storage });
+  const speech = new Speech({
+    synth: 'speechSynthesis' in window ? window.speechSynthesis : null,
+    Utterance: 'SpeechSynthesisUtterance' in window ? window.SpeechSynthesisUtterance : undefined,
+    storage,
+  });
+  new ChatView(client, $userText, $history, $error, historyRecaller, speech);
 
   $userText.trigger('focus');
 

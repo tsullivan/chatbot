@@ -3,6 +3,10 @@ import type { ChatClient } from './chat_client';
 import type { ChatResponse, UserFormat } from '../types';
 import type { HistoryRecaller } from './history_recaller';
 import { DisplayMessage, formatMessage } from './message_formatter';
+import { SPEECH_COMMANDS } from './speech';
+import type { Speech } from './speech';
+
+const SPEECH_HELP = `Speech commands: ${SPEECH_COMMANDS.map((c) => `\`${c}\``).join(', ')}`;
 
 /*
  * The chat UI (formerly public/js/ajax.js). Same behavior, except messages go
@@ -14,7 +18,8 @@ export class ChatView {
     private readonly $userText: JQuery<HTMLElement>,
     private readonly $history: JQuery<HTMLElement>,
     private readonly $error: JQuery<HTMLElement>,
-    private readonly historyRecaller: HistoryRecaller
+    private readonly historyRecaller: HistoryRecaller,
+    private readonly speech: Speech
   ) {
     $('#chat').on('submit', this.handleSubmit());
 
@@ -83,6 +88,7 @@ export class ChatView {
           $botContainer.append($html); // add to page
 
           this.addListeners();
+          this.speech.speakBot($html.text()); // read it as displayed
         }
 
         const fadeTo = message.format === 'user' ? 0 : 1200;
@@ -131,8 +137,23 @@ export class ChatView {
         this.historyRecaller.addHistory(messageText);
       }
 
+      this.speech.speakUser(messageText);
+
+      const userMessage: DisplayMessage = { format: 'user', message: messageText };
+      const speechReply = this.speech.handleCommand(messageText);
+      if (speechReply !== null) {
+        // speech commands are handled in the page and never reach the bot
+        this.$userText.val('');
+        this.$error.empty();
+        this.updateHistory(this.$history, userMessage, { format: 'markdown', message: speechReply });
+        return undefined;
+      }
+
       this.sendMessage(messageText, 'user', (message, response) => {
         this.$userText.val('');
+        if (/^help$/i.test(messageText.trim()) && response.format === 'markdown') {
+          response = { ...response, message: `${response.message}\n\n${SPEECH_HELP}` };
+        }
         this.updateHistory(this.$history, message, response);
       });
       return undefined;
