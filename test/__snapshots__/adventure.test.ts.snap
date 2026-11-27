@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`adventure castle 1`] = `
 "You are at: **Great Hall of the Castle**
@@ -184,7 +184,7 @@ exports[`adventure use_window_handle 1`] = `
 `;
 
 exports[`adventure use_window_handle 2`] = `
-"With a loud but suprisingly unrusty sounding \\"SSSSSSHNK\\" noise, metal roller doors slide down to cover the open-air windows. The windows are now closed-air windows. The room has much more cozy and relaxed lighting!
+"With a loud but suprisingly unrusty sounding "SSSSSSHNK" noise, metal roller doors slide down to cover the open-air windows. The windows are now closed-air windows. The room has much more cozy and relaxed lighting!
 
 Woah, the crank handle somehow became a permanent part of the castle window. Yeah, actually there was just one window and now the crank handle can never be retrieved from it. Want it back? Too bad.
 

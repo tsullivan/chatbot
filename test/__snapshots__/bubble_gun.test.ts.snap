@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`bubble_gun crashed magnet store and basement 1`] = `
 "# Welcome to Bubble Gun World
@@ -613,7 +613,7 @@ You can:
 exports[`bubble_gun cross bridge 14`] = `
 "You are at: **The Electronics Store**
 
-Here at the Electronics store, their motto is: \\"Electronics - they're what we sell!\\"
+Here at the Electronics store, their motto is: "Electronics - they're what we sell!"
 
 You see:
 

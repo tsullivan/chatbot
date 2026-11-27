@@ -6,9 +6,7 @@ const bot = new Bot();
 let handshake: HandshakeFn;
 let getAgent: AgentFn;
 
-interface ChatbotRes extends request.Response {
-  statusCode?: number;
-}
+type ChatbotRes = request.Response;
 
 describe('Keywords', () => {
   beforeAll(async () => {

@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`escape-jail escape 1`] = `
 "# CRASH!!!
@@ -47,7 +47,7 @@ You can:
 exports[`escape-jail escape 4`] = `
 "The key is on a wall far out of reach of your cell bars. You have to be really sneaky to take the it. Hmm. how to do this?
 
-You hear a voice calling to you. \\"Use the FORCE, Tim.\\"
+You hear a voice calling to you. "Use the FORCE, Tim."
 
 Who said that? The Force? What is that??
 

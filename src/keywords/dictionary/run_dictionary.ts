@@ -1,6 +1,6 @@
 import { capitalize, cloneDeep, sample } from 'lodash';
 import { roll } from '../../lib';
-import dataSource = require('./dictionary.json');
+import * as dataSource from './dictionary.json';
 
 const getData = () => cloneDeep(dataSource) as Record<string, string[]>;
 
@@ -19,7 +19,7 @@ function reduce(cb: ReduceCallback, accum: Vocabulary) {
   const data = getData();
   const dataKeys = Object.keys(data);
   for (const kI in dataKeys) {
-    if (dataKeys.hasOwnProperty(kI)) {
+    if (Object.hasOwn(dataKeys, kI)) {
       const kSet = dataKeys[kI];
 
       for (let sI = 0; sI < data[kSet].length; sI++) {
@@ -27,7 +27,7 @@ function reduce(cb: ReduceCallback, accum: Vocabulary) {
         const matches = s.match(/\${\S+:[^}]+}/g);
         if (matches) {
           for (const mI in matches) {
-            if (matches.hasOwnProperty(mI)) {
+            if (Object.hasOwn(matches, mI)) {
               const m = matches[mI];
               const subMatches = m.match(/\${(\S+):([^}]+)}/);
               const [kind, thing] = subMatches.splice(1, 2);

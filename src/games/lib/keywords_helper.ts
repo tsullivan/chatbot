@@ -28,7 +28,7 @@ export const getKeywordsHelper = () => {
      * fn {Function} function that must return KeywordResponse
      */
     addKeyword(keyword: string, text: string, fn: KeywordFn) {
-      if (typeof keyword === undefined) {
+      if (keyword === undefined) {
         throw new Error('Keyword was undefined');
       }
 
@@ -54,7 +54,7 @@ export const getKeywordsHelper = () => {
     },
 
     removeKeyword(keyword: string) {
-      if (typeof keyword === undefined) {
+      if (keyword === undefined) {
         throw new Error('Keyword was undefined');
       }
       this._keywords.delete(keyword);

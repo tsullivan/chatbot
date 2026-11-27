@@ -1,9 +1,8 @@
 import * as Rx from 'rxjs';
 import * as express from 'express';
 import type { Bot, Chat } from '../../bot';
-import { json as parseJson } from 'body-parser';
 
-const jsonParser = parseJson({ type: 'application/json' });
+const jsonParser = express.json({ type: 'application/json' });
 
 export function chatRoute(
   app: express.Application,

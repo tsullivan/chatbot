@@ -1,18 +1,18 @@
 import * as Rx from 'rxjs';
 import * as request from 'supertest';
-import { SuperTest, Test } from 'supertest';
 import { Bot, Chat } from '../src/bot';
 import { getServer } from '../src/web';
 
+export type Agent = ReturnType<typeof request.agent>;
 export type HandshakeFn = () => Promise<void>;
-export type AgentFn = () => SuperTest<Test>;
+export type AgentFn = () => Agent;
 export type SendFn = (message: string) => Promise<request.Response>;
 export type CheckFn = (resps: any[]) => void;
 
 class Util {
-  private readonly agent: request.SuperTest<request.Test>;
+  private readonly agent: Agent;
 
-  public constructor(agent: request.SuperTest<request.Test>) {
+  public constructor(agent: Agent) {
     this.agent = agent;
 
     this.getAgent = this.getAgent.bind(this);

@@ -1,7 +1,7 @@
 import * as Rx from 'rxjs';
 import { Bot } from './bot';
 import type { Chat } from './bot';
-import { argv } from 'yargs';
+import { parseArgs } from 'node:util';
 import { runServer as runWeb } from './web';
 
 const errors$ = new Rx.Subject<Error>();
@@ -13,7 +13,12 @@ log.debug([], 'Initializing');
 
 Promise.resolve()
   .then(async () => {
-    const { web } = argv as { web?: unknown };
+    // `--web` alone (or omitted) starts the server; `--web false` / `--web=false` skips it
+    const { web } = parseArgs({
+      options: { web: { type: 'string' } },
+      strict: false,
+      allowPositionals: true,
+    }).values;
     if (web !== 'false') {
       log.info(['start', 'web'], 'Starting web...');
       await runWeb(b, chats$, errors$);

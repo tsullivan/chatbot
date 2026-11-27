@@ -8,7 +8,7 @@ export async function keywordTester(
 ): Promise<{ isKeyword: boolean; responder?: KeywordResponder }> {
   const responders = await getResponders();
   for (const keyword in responders) {
-    if (responders.hasOwnProperty(keyword)) {
+    if (Object.hasOwn(responders, keyword)) {
       try {
         const gameSet = chat.getGames();
         const TestResponder: ResponderClass = responders[keyword];

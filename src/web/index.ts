@@ -1,5 +1,4 @@
 import * as Rx from 'rxjs';
-import * as cookieParser from 'cookie-parser';
 import * as express from 'express';
 import { BOT_NAME, PORT } from '../constants';
 import type { Bot, Chat } from '../bot';
@@ -19,8 +18,6 @@ export async function getServer(
 
   const pubs = join(__dirname, '..', '..', 'public');
   app.use(express.static(pubs)); // home html page, static js
-
-  app.use(cookieParser());
 
   app.get('/', (_req, res) => {
     res.sendFile(join(pubs, 'index.html'));

@@ -3,15 +3,14 @@ import * as express from 'express';
 import * as request from 'supertest';
 import { Bot, Chat } from '../src/bot';
 import { getServer } from '../src/web';
+import type { Agent } from './utils';
 
 let app: express.Application;
-let agent: request.SuperTest<request.Test>;
+let agent: Agent;
 
 const bot = new Bot();
 
-interface ChatbotRes extends request.Response {
-  statusCode?: number;
-}
+type ChatbotRes = request.Response;
 
 describe('Chatbot', () => {
   beforeAll(async () => {

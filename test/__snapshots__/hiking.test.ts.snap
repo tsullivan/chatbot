@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`hiking explode the ghosts on the sun 1`] = `
 "You are at: **On the bridge top**
@@ -26,7 +26,7 @@ exports[`hiking explode the ghosts on the sun 2`] = `
 
 Pretty nice in here. Whatever alien species created this ship did a good job.
 
-The controls here look pretty simple. There's just one big button that says \\"PUSH_ME\\"
+The controls here look pretty simple. There's just one big button that says "PUSH_ME"
 
 ---
 
@@ -73,7 +73,7 @@ exports[`hiking explode the ghosts on the sun 5`] = `
 
 The yogurt quickly melts, releasing the dreadful ghosts. The ghosts begin to moan and start turning into smoke.
 
-One of the ghosts looks at you and says, \\"Thank you for releasing us! Our sprits are free now, and we can join our ancestors in ghost heaven.\\"
+One of the ghosts looks at you and says, "Thank you for releasing us! Our sprits are free now, and we can join our ancestors in ghost heaven."
 
 Then all of the ghosts explode
 
@@ -109,7 +109,7 @@ You are at: **Sun Ship, on Earth**
 
 Pretty nice in here. Whatever alien species created this ship did a good job.
 
-The controls here look pretty simple. There's just one big button that says \\"PUSH_ME\\"
+The controls here look pretty simple. There's just one big button that says "PUSH_ME"
 
 ---
 
@@ -209,7 +209,7 @@ exports[`hiking explore sun 4`] = `
 
 Pretty nice in here. Whatever alien species created this ship did a good job.
 
-The controls here look pretty simple. There's just one big button that says \\"PUSH_ME\\"
+The controls here look pretty simple. There's just one big button that says "PUSH_ME"
 
 ---
 
@@ -256,7 +256,7 @@ You are at: **Sun Ship, on Earth**
 
 Pretty nice in here. Whatever alien species created this ship did a good job.
 
-The controls here look pretty simple. There's just one big button that says \\"PUSH_ME\\"
+The controls here look pretty simple. There's just one big button that says "PUSH_ME"
 
 ---
 
@@ -1011,7 +1011,7 @@ You're in a giant, giant red sphere in the trees. This is an Apple Store. On the
 
 There's no one in the store, but there's a man standing on a tree branch out back. He looks inside a window and sees you, then he comes in and says a friendly hello.
 
-\\"Oh, a customer! Would you like to buy an apple?\\" he says.
+"Oh, a customer! Would you like to buy an apple?" he says.
 
 You see:
 
@@ -1035,7 +1035,7 @@ You're in a giant, giant red sphere in the trees. This is an Apple Store. On the
 
 There's no one in the store, but there's a man standing on a tree branch out back. He looks inside a window and sees you, then he comes in and says a friendly hello.
 
-\\"Oh, a customer! Would you like to buy an apple?\\" he says.
+"Oh, a customer! Would you like to buy an apple?" he says.
 
 You see:
 
@@ -1051,15 +1051,15 @@ You can:
 `;
 
 exports[`hiking purchase some items at the apple shop 3`] = `
-"\\"Oh, you'd like to own one of these delicious apples?\\" says the man. \\"Well, you can have one. It costs $1,000.\\"
+""Oh, you'd like to own one of these delicious apples?" says the man. "Well, you can have one. It costs $1,000."
 
-\\"I have no money!\\" You tell him.
+"I have no money!" You tell him.
 
-\\"Oh, well, you can still have one apple, for free.\\" he says.
+"Oh, well, you can still have one apple, for free." he says.
 
-\\"THANKS!\\" you say.
+"THANKS!" you say.
 
-\\"Actually, you can have all of the apples for free.\\" he says.
+"Actually, you can have all of the apples for free." he says.
 
 GAIN 10 POINTS
 
@@ -1072,7 +1072,7 @@ You can:
 `;
 
 exports[`hiking purchase some items at the apple shop 4`] = `
-"\\"Thanks for coming!\\" says the business man. \\"I still have a few items left for sale if you're ever interested!\\"
+""Thanks for coming!" says the business man. "I still have a few items left for sale if you're ever interested!"
 
 You are at: **Really giant waterfall**
 
@@ -1163,15 +1163,15 @@ You can:
 `;
 
 exports[`hiking purchase some items at the apple shop 9`] = `
-"\\"Oh, you'd like to own this yogurt?\\" says the man. \\"Well, you can have it for free, because it has ghosts in it.\\"
+""Oh, you'd like to own this yogurt?" says the man. "Well, you can have it for free, because it has ghosts in it."
 
-\\"GHOSTS!?\\" You say.
+"GHOSTS!?" You say.
 
-\\"Yes, ghosts.\\" he says.
+"Yes, ghosts." he says.
 
-\\"THANKS FOR THE GHOSTGURT!\\" you say.
+"THANKS FOR THE GHOSTGURT!" you say.
 
-\\"By the way, ghosts dislike being on the sun.\\" he says.
+"By the way, ghosts dislike being on the sun." he says.
 
 GAIN 6 POINTS
 

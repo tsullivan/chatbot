@@ -1,25 +1,25 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`batman should lose at the batman game 1`] = `
-Object {
+{
   "format": "markdown",
   "message": "# Let's play Batman.
-Type in stuff for the Batcave. Type \\"77\\" to
-      keep your points or \\"kl\\" to throw it all away.",
+Type in stuff for the Batcave. Type "77" to
+      keep your points or "kl" to throw it all away.",
 }
 `;
 
 exports[`batman should lose at the batman game 2`] = `
-Object {
+{
   "format": "markdown",
   "message": "Adding batgirl to the Batcave.",
 }
 `;
 
 exports[`batman should lose at the batman game 3`] = `
-Object {
+{
   "format": "markdown",
-  "message": "Type \\"kl\\" and you lose the Batgame :( \\"kl\\" ended the Batgame. Your Batstuff is:
+  "message": "Type "kl" and you lose the Batgame :( "kl" ended the Batgame. Your Batstuff is:
 
 - batgirl
 
@@ -29,25 +29,25 @@ That was fun, Tim!",
 `;
 
 exports[`batman should win at the batman game 1`] = `
-Object {
+{
   "format": "markdown",
   "message": "# Let's play Batman.
-Type in stuff for the Batcave. Type \\"77\\" to
-      keep your points or \\"kl\\" to throw it all away.",
+Type in stuff for the Batcave. Type "77" to
+      keep your points or "kl" to throw it all away.",
 }
 `;
 
 exports[`batman should win at the batman game 2`] = `
-Object {
+{
   "format": "markdown",
   "message": "Adding batmobile to the Batcave.",
 }
 `;
 
 exports[`batman should win at the batman game 3`] = `
-Object {
+{
   "format": "markdown",
-  "message": "You won! Right now!! \\"77\\" ended the Batgame. Your Batstuff is:
+  "message": "You won! Right now!! "77" ended the Batgame. Your Batstuff is:
 
 - batmobile
 

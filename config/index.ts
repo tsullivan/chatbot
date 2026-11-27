@@ -37,7 +37,7 @@ function getEnvConfig(envString: ConfigKey): Config {
   ];
 
   for (const envDep of envDependencies) {
-    if (!Boolean(process.env[envDep])) {
+    if (!process.env[envDep]) {
       throw new Error('Missing env dependency: ' + envDep);
     }
   }
