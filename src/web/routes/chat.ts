@@ -19,13 +19,18 @@ export function chatRoute(
       res.json(result);
     } catch (err) {
       log.error([], err);
-      res.status(500);
+      res.status(500).json({ error: 'Something went wrong handling that message.' });
+      return;
     }
 
-    chats$.next({
-      username: req.session.chat.getName(),
-      avg_score: req.session.chat.getAverageScore(),
-      num_messages: req.session.chat.getUserHistory().length,
-    });
+    try {
+      chats$.next({
+        username: req.session.chat.getName(),
+        avg_score: req.session.chat.getAverageScore(),
+        num_messages: req.session.chat.getUserHistory().length,
+      });
+    } catch (err) {
+      log.error(['metrics'], err);
+    }
   });
 }

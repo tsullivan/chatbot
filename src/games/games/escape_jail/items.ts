@@ -11,8 +11,8 @@ export function getItems(game: Adventure) {
     seen: false,
     setActions: ({ setTakeable }) => {
       setTakeable({
-        fn: () => {
-          this.description = 'The jail key you force-stole from the jail.';
+        fn: (item) => {
+          item.setDescription('The jail key you force-stole from the jail.');
           const resp = [
             snl`No time for questions. Time for escaping. You decide to put
               your trust in the mysterious voice. You close your eyes, and
@@ -34,8 +34,8 @@ export function getItems(game: Adventure) {
     name: 'Jail Towel',
     setActions: ({ setTakeable }) => {
       setTakeable({
-        fn: () => {
-          this.description = 'The jail towel you stole from the jail laundry van.';
+        fn: (item) => {
+          item.setDescription('The jail towel you stole from the jail laundry van.');
           return new KeywordResponse({
             text: `You're pretty sure no one will miss this towel, so you take it and wrap it around your head.`,
           });
