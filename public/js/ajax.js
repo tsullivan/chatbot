@@ -98,8 +98,8 @@ class Ajaxer {
   handleAjaxError(jqXHR, textStatus, errorThrown) {
     console.error(`${textStatus} ${errorThrown}`);
 
-    const $alert = $(
-      `<div class="alert alert-danger" role="alert">${textStatus}: ${errorThrown}</div>`
+    const $alert = $('<div class="alert alert-danger" role="alert"></div>').text(
+      `${textStatus}: ${errorThrown}`
     );
 
     this.$error.empty(); // EVIL UGLY HACK

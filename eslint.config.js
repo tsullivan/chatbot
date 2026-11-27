@@ -4,7 +4,7 @@ const prettier = require('eslint-config-prettier');
 const globals = require('globals');
 
 module.exports = tseslint.config(
-  { ignores: ['public/vendor/**', 'node_modules/**', '**/*.json'] },
+  { ignores: ['node_modules/**', '**/*.json'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   prettier,

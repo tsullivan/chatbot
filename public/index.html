@@ -8,7 +8,6 @@
   <link rel="stylesheet" type="text/css" href="vendor/bootstrap.min.css">
   <link rel="stylesheet" type="text/css" href="./index.css">
   <script type="text/javascript" src="vendor/jquery.min.js"></script>
-  <script type="text/javascript" src="vendor/bootstrap.min.js"></script>
   <script type="text/javascript" src="vendor/jsrender.min.js"></script>
   <script type="text/javascript" src="vendor/markdown-it.min.js"></script>
   <script type="text/javascript" src="js/history_recaller.js"></script>
@@ -18,12 +17,12 @@
 
   <div id="main" class="container">
     <div id="history"></div>
-    <form id="chat" class="form-group">
+    <form id="chat" class="mb-3">
       <div id="typeSomethingContainer">
         <input
           type="text"
           id="userText"
-          class="form-control input-lg"
+          class="form-control form-control-lg"
           placeholder="Type something"
           autocomplete="off"
           autocorrect="off"
@@ -34,7 +33,7 @@
         <button
           type="submit"
           id="chatBtn"
-          class="btn btn-default input-lg"
+          class="btn btn-light btn-lg"
         >
           Send
         </button>
