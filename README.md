@@ -25,6 +25,6 @@ Upload the contents of `dist/` to any static host, such as GitHub Pages, Netlify
 
 ## How it works
 
-- `src/client/chat_client.ts` runs the bot in the page. Each visitor's name, scores and message history are saved in `localStorage` (key `chatbot_session`) for 24 hours. A game in progress restarts if the page is reloaded.
+- `src/client/chat_client.ts` runs the bot in the page. Each visitor's name, scores and message history are saved in `localStorage` (key `chatbot_session`) for 24 hours after the last message. A game in progress restarts if the page is reloaded.
 - `src/client/main.ts` is the entry point for the page (`index.html`), and `src/client/chat_view.ts` is the chat UI.
 - The bot itself (`src/bot`, `src/games`, `src/keywords`) has no browser- or server-specific code, and the tests in `test/` drive it through `ChatClient`.

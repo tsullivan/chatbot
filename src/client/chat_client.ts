@@ -11,7 +11,7 @@ import type { ChatResponse, UserFormat } from '../types';
  */
 
 export const STORAGE_KEY = 'chatbot_session';
-export const SESSION_MAX_AGE_MS = 86000 * 1000; // same as the old session cookie
+export const SESSION_MAX_AGE_MS = 24 * 60 * 60 * 1000; // 24 hours after the last message
 
 // The subset of window.localStorage the client uses (injectable for tests)
 export interface StorageLike {
