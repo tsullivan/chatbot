@@ -4,6 +4,10 @@ A query-and-response chat bot with keyword commands (`help`, `joke`, `roll`, `sa
 
 It runs entirely in the browser: there is no server, so any static host works.
 
+## Using the bot
+
+Type `help` to see every keyword the bot understands, or `help <keyword>` (for example, `help roll`) for details on one of them. To start a game, type `play` followed by the game's name, such as `play hiking`. Inside a game, type `HELP` at any time to see what you can do where you are and which commands work anywhere in the game, such as `ITEMS` and `QUIT`. Typing something a game doesn't recognize costs 2 points and shows the same help.
+
 ## Develop
 
 Requires Node 24 (see `.nvmrc`) and yarn 1.
