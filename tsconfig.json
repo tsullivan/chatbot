@@ -1,11 +1,15 @@
 {
   "compilerOptions": {
     "lib": [
-      "es2023"
+      "es2023",
+      "dom",
+      "dom.iterable"
     ],
     "forceConsistentCasingInFileNames": true,
     "module": "commonjs",
     "moduleResolution": "node",
+    "esModuleInterop": true,
+    "isolatedModules": true,
     "noImplicitReturns": true,
     "noImplicitAny": true,
     "noUnusedLocals": true,
@@ -13,5 +17,6 @@
     "target": "es2022",
     "useDefineForClassFields": false,
     "resolveJsonModule": true
-  }
+  },
+  "include": ["src", "test"]
 }

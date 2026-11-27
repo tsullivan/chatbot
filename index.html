@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChatBot</title>
+  <link rel="icon" href="data:,">
+  <script type="module" src="./src/client/main.ts"></script>
+</head>
+<body>
+
+  <div id="main" class="container">
+    <div id="history"></div>
+    <form id="chat" class="mb-3">
+      <div id="typeSomethingContainer">
+        <input
+          type="text"
+          id="userText"
+          class="form-control form-control-lg"
+          placeholder="Type something"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+        />
+      </div>
+      <div id="chatBtnContainer">
+        <button
+          type="submit"
+          id="chatBtn"
+          class="btn btn-light btn-lg"
+        >
+          Send
+        </button>
+      </div>
+    </form>
+    <div id="error"></div>
+  </div>
+
+</body>
+</html>

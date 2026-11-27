@@ -1,15 +1,19 @@
-import 'express';
 import * as Rx from 'rxjs';
 import * as _ from 'lodash';
 import { Field, mapFieldToResponse } from './map_field_to_response';
 import { Bot } from './bot';
 import { ChatGame } from '../games';
 import { ChatGameClass } from '../games/lib/chat_game';
-import { Session as ExpressSession } from 'express-session';
 import { UserFormat } from '../types';
 
-export interface WebSession extends ExpressSession {
+/*
+ * Where a Session's data lives between messages (formerly the express-session
+ * object). See src/client/chat_client.ts.
+ */
+export interface SessionStore {
+  id: string;
   chat?: Session;
+  destroy(callback: (err?: unknown) => void): void;
 }
 
 interface ChatSessionInit {
@@ -60,7 +64,7 @@ export class Session {
 
   public constructor(
     bot: Bot,
-    session: WebSession
+    session: SessionStore
   ) {
     this.initialized = false;
     this.sessionId = session.id;
@@ -78,7 +82,7 @@ export class Session {
     this.hangup = () => {
       session.destroy(_.noop);
       this.initialized = false;
-      Object.assign(this, SessionProto);
+      Object.assign(this, _.cloneDeep(SessionProto)); // don't share SessionProto's arrays
       return this.save();
     };
   }
@@ -90,7 +94,7 @@ export class Session {
     this.save();
   }
 
-  public getResumed({ chat }: WebSession) {
+  public getResumed({ chat }: SessionStore) {
     _.defaultsDeep(this, chat, SessionProto);
     this.save();
 

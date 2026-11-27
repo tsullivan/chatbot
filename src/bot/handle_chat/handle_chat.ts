@@ -1,6 +1,5 @@
 import * as Rx from 'rxjs';
-import * as moment from 'moment';
-import { BOT_NAME, DATE_FORMAT } from '../../constants';
+import { BOT_NAME } from '../../constants';
 import { ChatBody, ChatResponse } from '../../types';
 import { RandomMessage } from './random_message';
 import { Session } from '../../bot';
@@ -13,15 +12,11 @@ const responseWorkers = [
   { Worker: RandomMessage },
 ];
 
-type TimedChatResponse = ChatResponse & {
-  time: string;
-};
-
 export async function handleChat(
   body: ChatBody,
   chat: Session,
   errors$: Rx.Subject<Error>
-): Promise<TimedChatResponse> {
+): Promise<ChatResponse> {
   let response;
 
   const { message, format } = body;
@@ -45,6 +40,5 @@ export async function handleChat(
   return {
     ...response,
     name: BOT_NAME,
-    time: moment(body.time).format(DATE_FORMAT),
   };
 }

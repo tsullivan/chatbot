@@ -1,8 +1,8 @@
-import { AgentFn, HandshakeFn, utilFactory } from './utils';
+import { HandshakeFn, SendFn, utilFactory } from './utils';
 import { Bot } from '../src/bot';
 
 let handshake: HandshakeFn;
-let getAgent: AgentFn;
+let send: SendFn;
 const bot = new Bot();
 
 const testFields = (body: { format: string; message: string }) => ({
@@ -10,15 +10,11 @@ const testFields = (body: { format: string; message: string }) => ({
   message: body.message,
 });
 
-const sendTest = (message: string) =>
-  getAgent()
-    .post('/chat')
-    .send({ format: 'user', message })
-    .expect(200);
+const sendTest = (message: string) => send(message);
 
 describe('batman', () => {
   beforeAll(async () => {
-    ({ handshake, getAgent } = await utilFactory(bot));
+    ({ handshake, send } = await utilFactory(bot));
   });
 
   test('should win at the batman game', async () => {

@@ -1,67 +1,60 @@
-import * as Rx from 'rxjs';
-import * as request from 'supertest';
-import { Bot, Chat } from '../src/bot';
-import { getServer } from '../src/web';
+import { Bot } from '../src/bot';
+import { ChatClient, StorageLike } from '../src/client/chat_client';
+import type { ChatResponse, UserFormat } from '../src/types';
 
-export type Agent = ReturnType<typeof request.agent>;
+// Tests used to drive the bot over HTTP; responses keep the old `{ body }` shape
+export interface ChatResult {
+  body: ChatResponse;
+}
+
 export type HandshakeFn = () => Promise<void>;
-export type AgentFn = () => Agent;
-export type SendFn = (message: string) => Promise<request.Response>;
-export type CheckFn = (resps: any[]) => void;
+export type SendFn = (message: string, format?: UserFormat) => Promise<ChatResult>;
+export type CheckFn = (resps: ChatResult[]) => void;
+
+// In-memory stand-in for window.localStorage
+export class MemoryStorage implements StorageLike {
+  private items = new Map<string, string>();
+  public getItem(key: string) {
+    return this.items.has(key) ? this.items.get(key) : null;
+  }
+  public setItem(key: string, value: string) {
+    this.items.set(key, value);
+  }
+  public removeItem(key: string) {
+    this.items.delete(key);
+  }
+}
 
 class Util {
-  private readonly agent: Agent;
-
-  public constructor(agent: Agent) {
-    this.agent = agent;
-
-    this.getAgent = this.getAgent.bind(this);
+  public constructor(private readonly client: ChatClient) {
     this.handshake = this.handshake.bind(this);
     this.send = this.send.bind(this);
   }
 
-  public getAgent() {
-    return this.agent;
-  }
-
   public async handshake() {
-    await this.agent
-      .post('/chat')
-      .send({ format: 'syn', message: 'HELO' })
-      .expect(200)
-      .then((res: any) => {
-        expect(res.body.format).toEqual('plain');
-        expect(res.body.name).toEqual('Beep Beep Beep');
+    const { body } = await this.send('HELO', 'syn');
+    expect(body.format).toEqual('plain');
+    expect(body.name).toEqual('Beep Beep Beep');
 
-        if (res.body.message === 'Hello! What is your name?') {
-          return this.agent
-            .post('/chat')
-            .send({ format: 'user', message: 'Tim' })
-            .expect(200)
-            .then((ret: any) => {
-              expect(ret.body.message).toEqual('Hello, Tim! Nice to meet you.');
-            });
-        }
+    if (body.message === 'Hello! What is your name?') {
+      const { body: ret } = await this.send('Tim');
+      expect(ret.message).toEqual('Hello, Tim! Nice to meet you.');
+      return;
+    }
 
-        return expect(res.body.message).toEqual('Hello again, Tim!');
-      });
+    expect(body.message).toEqual('Hello again, Tim!');
   }
 
-  public async send(message: string) {
-    return await this.agent.post('/chat').send({ format: 'user', message });
+  public async send(message: string, format: UserFormat = 'user'): Promise<ChatResult> {
+    return { body: await this.client.send(message, format) };
   }
 
-  public checkResponses(resps: any[]) {
-    resps.forEach(({ body }: { body: any }) => expect(body.message).toMatchSnapshot());
+  public checkResponses(resps: ChatResult[]) {
+    resps.forEach(({ body }) => expect(body.message).toMatchSnapshot());
   }
 }
 
-export const utilFactory = async (bot: Bot) => {
-  const errors$ = new Rx.Subject<Error>();
-  const chats$ = new Rx.Subject<Chat>();
-  const app = await getServer(bot, chats$, errors$);
-  const agent = request.agent(app);
-  const util = new Util(agent);
-
-  return util;
+export const utilFactory = async (bot: Bot, storage: StorageLike | null = null) => {
+  const client = new ChatClient({ bot, storage });
+  return new Util(client);
 };

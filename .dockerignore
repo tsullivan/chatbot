@@ -1,7 +1,0 @@
-.env.sh
-.eslintignore
-.eslintrc.json
-.gitignore
-.htmlhintrc
-node_modules
-npm-debug.log

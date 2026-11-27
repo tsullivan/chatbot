@@ -1,52 +1,33 @@
-import * as Rx from 'rxjs';
-import * as request from 'supertest';
-import { Bot, Chat } from '../src/bot';
-import { getServer } from '../src/web';
+import { Bot } from '../src/bot';
+import { ChatClient } from '../src/client/chat_client';
+import type { UserFormat } from '../src/types';
 
 const bot = new Bot();
 
 describe('detect invalid session', () => {
-  const errors$ = new Rx.Subject<Error>();
-  const chats$ = new Rx.Subject<Chat>();
-
   it('double syn', async () => {
-    const app = await getServer(bot, chats$, errors$);
-    const agent = request.agent(app);
+    const client = new ChatClient({ bot });
 
-    const { body: syn1 } = await agent
-      .post('/chat')
-      .send({ format: 'syn', message: 'HELO' })
-      .expect(200);
+    const syn1 = await client.send('HELO', 'syn');
     expect(syn1.message).toEqual('Hello! What is your name?');
 
-    const { body: syn2 } = await agent
-      .post('/chat')
-      .send({ format: 'syn', message: 'HELO' })
-      .expect(200);
+    const syn2 = await client.send('HELO', 'syn');
     expect(syn2.message).toEqual('Hello! What is your name?');
 
-    const { body: plain1 } = await agent
-      .post('/chat')
-      .send({ format: 'user', message: 'Tim' })
-      .expect(200);
+    const plain1 = await client.send('Tim', 'user');
     expect(plain1.message).toEqual('Hello, Tim! Nice to meet you.');
   });
 
   it('recover invalid session', async () => {
-    const app = await getServer(bot, chats$, errors$);
-    const agent = request.agent(app);
+    const client = new ChatClient({ bot });
+    // not a real UserFormat: simulates a client that skipped the handshake
+    const plain = 'plain' as UserFormat;
 
-    const { body: plain1 } = await agent
-      .post('/chat')
-      .send({ format: 'plain', message: 'Glad to hear it.' })
-      .expect(200);
+    const plain1 = await client.send('Glad to hear it.', plain);
     expect(plain1.message).toEqual(
       'My brain hurts!!! I think I just lost all of my memory!!!\n What is your name?'
     );
-    const { body: plain2 } = await agent
-      .post('/chat')
-      .send({ format: 'plain', message: 'Pruneface' })
-      .expect(200);
+    const plain2 = await client.send('Pruneface', plain);
     expect(plain2.message).toEqual('Hello, Pruneface! Nice to meet you.');
   });
 });

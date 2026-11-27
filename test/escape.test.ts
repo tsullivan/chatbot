@@ -1,5 +1,4 @@
-import * as request from 'supertest';
-import { CheckFn, HandshakeFn, SendFn, utilFactory } from './utils';
+import { ChatResult, CheckFn, HandshakeFn, SendFn, utilFactory } from './utils';
 import { Bot } from '../src/bot';
 
 let checkResponses: CheckFn;
@@ -14,7 +13,7 @@ describe('escape-jail', () => {
 
   beforeEach(() => handshake());
 
-  let resps: request.Response[];
+  let resps: ChatResult[];
   beforeEach(() => {
     resps = [];
   });

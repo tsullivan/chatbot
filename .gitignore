@@ -1,2 +1,4 @@
 .env.sh
 chatbot.code-workspace
+node_modules
+dist

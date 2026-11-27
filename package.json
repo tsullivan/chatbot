@@ -1,13 +1,14 @@
 {
   "name": "chatbot",
   "version": "1.0.0",
-  "description": "A query and response bot.",
-  "main": "index.js",
+  "description": "A query and response chat bot that runs entirely in the browser.",
   "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit -p . && vite build",
+    "preview": "vite preview",
     "test": "yarn run lint && yarn run jest",
-    "dev": "DEBUG='chatbot:*' NODE_ENV=development nodemon -e js,ts,json index.js --web",
-    "jest": "NODE_ENV=test SESSION_SECRET=testsess jest --ci --verbose",
-    "lint": "eslint public/js src test config"
+    "jest": "jest --ci --verbose",
+    "lint": "eslint src test"
   },
   "author": "Tim Sullivan",
   "license": "ISC",
@@ -29,35 +30,28 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
+    "@types/debug": "^4.1.13",
     "@types/jest": "^30.0.0",
-    "@types/supertest": "^7.2.1",
+    "@types/jquery": "^3.5",
+    "@types/lodash": "^4.17.28",
+    "@types/markdown-it": "^14.1",
+    "@types/node": "^24.19.4",
+    "bootstrap": "5.3.9",
+    "debug": "^4.4.3",
     "eslint": "^9.39.5",
     "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-prettier": "^5.5.7",
     "globals": "^16",
     "jest": "^30.5.2",
-    "prettier": "^3.10.1",
-    "supertest": "^7.3.2",
-    "ts-jest": "^29.4.15",
-    "typescript-eslint": "^8.74.0"
-  },
-  "dependencies": {
-    "@types/debug": "^4.1.13",
-    "@types/express": "^5.0.6",
-    "@types/express-session": "^1.19.0",
-    "@types/lodash": "^4.17.28",
-    "@types/node": "^24.19.4",
-    "bootstrap": "5.3.9",
-    "debug": "^4.4.3",
-    "express": "^5.3.0",
-    "express-session": "^1.19.0",
     "jquery": "3.7.1",
     "jsrender": "1.2.0",
     "lodash": "^4.18.1",
     "markdown-it": "14.3.3",
-    "moment": "^2.31.0",
+    "prettier": "^3.10.1",
     "rxjs": "^7.8.2",
-    "ts-node": "^10.9.2",
-    "typescript": "~5.9.3"
+    "ts-jest": "^29.4.15",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vite": "8.3.8"
   }
 }

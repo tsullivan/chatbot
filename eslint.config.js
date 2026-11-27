@@ -26,10 +26,9 @@ module.exports = tseslint.config(
     },
   },
   {
-    files: ['public/js/**/*.js'],
+    files: ['src/client/**'],
     languageOptions: {
       globals: { ...globals.browser },
-      sourceType: 'script',
     },
   },
   {
@@ -39,7 +38,7 @@ module.exports = tseslint.config(
     },
   },
   {
-    files: ['eslint.config.js', 'index.js'],
+    files: ['eslint.config.js'],
     languageOptions: { sourceType: 'commonjs' },
     rules: { '@typescript-eslint/no-require-imports': 'off' },
   }

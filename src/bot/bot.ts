@@ -1,23 +1,20 @@
 import * as Rx from 'rxjs';
-import * as express from 'express';
 import { ChatBody, ChatResponse } from '../types';
 import { ChatGame, getGames } from '../games';
-import { Log, Metrics } from '../lib';
+import { Log } from '../lib';
 import { ChatGameClass, GameSet } from '../games/lib/chat_game';
 import { ResponderSet } from '../keywords/keyword_responder';
 import { Session } from './session';
 import { getResponders } from '../keywords';
 import { handleChat } from './handle_chat';
 
-const sessionGames = new Map(); // memory leak
+const sessionGames = new Map<string, ChatGame>(); // live games, keyed by session id
 
 export class Bot {
-  private metrics: Metrics;
   private games: GameSet;
   private responders: ResponderSet;
 
   public constructor() {
-    this.metrics = new Metrics();
     this.games = getGames();
     this.responders = getResponders();
   }
@@ -28,10 +25,6 @@ export class Bot {
     errors$: Rx.Subject<Error>
   ): Promise<ChatResponse> {
     return handleChat(body, session, errors$);
-  }
-
-  public getMetrics(req: express.Request) {
-    return this.metrics.getStats(req, sessionGames);
   }
 
   public getLogger(tags?: string[]): Log {

@@ -1,6 +1,6 @@
 import { capitalize, cloneDeep, sample } from 'lodash';
 import { roll } from '../../lib';
-import * as dataSource from './dictionary.json';
+import dataSource from './dictionary.json';
 
 const getData = () => cloneDeep(dataSource) as Record<string, string[]>;
 
