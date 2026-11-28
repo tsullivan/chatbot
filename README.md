@@ -8,7 +8,7 @@ It runs entirely in the browser: there is no server, so any static host works.
 
 Type `help` to see every keyword the bot understands, or `help <keyword>` (for example, `help roll`) for details on one of them. To start a game, type `play` followed by the game's name, such as `play hiking`. Inside a game, type `HELP` at any time to see what you can do where you are and which commands work anywhere in the game, such as `ITEMS` and `QUIT`. Typing something a game doesn't recognize costs 2 points and shows the same help.
 
-The chat is read out loud using the browser's speech synthesis: the bot's replies in one voice and your messages in another. Type `mute` or `unmute` to turn it off or on, `voices` to list the available voices (or `voices en-US` for just one language), and `set_voice bot <number>` or `set_voice user <number>` to pick one. These settings are remembered in your browser. Browsers don't allow speech until you've interacted with the page, so the first greeting is usually silent.
+The chat is read out loud using the browser's English speech-synthesis voices: the bot's replies in one voice and your messages in another. Type `mute` or `unmute` to turn it off or on, and `voice` to see which voices read your messages and the bot's replies. Type `voices` (or `voices en-GB` for one region) to list them, then click a command in the list to pick one and hear a sample. You can also type `set_voice bot <number or name>` for the bot's replies, or `set_voice me <number or name>` for your own messages. `reset_voices` goes back to the defaults. These settings are remembered in your browser. Browsers don't allow speech until you've interacted with the page, so the first greeting is usually silent.
 
 ## Develop
 

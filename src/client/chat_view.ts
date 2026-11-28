@@ -4,7 +4,7 @@ import type { ChatResponse, UserFormat } from '../types';
 import type { HistoryRecaller } from './history_recaller';
 import { DisplayMessage, formatMessage } from './message_formatter';
 import { SPEECH_COMMANDS } from './speech';
-import type { Speech } from './speech';
+import type { Speaker, Speech } from './speech';
 
 const SPEECH_HELP = `Speech commands: ${SPEECH_COMMANDS.map((c) => `\`${c}\``).join(', ')}`;
 
@@ -24,7 +24,7 @@ export class ChatView {
     $('#chat').on('submit', this.handleSubmit());
 
     this.sendMessage('HELO', 'syn', (_message, response) => {
-      this.updateHistory(this.$history, response);
+      this.updateHistory(this.$history, [response]);
     });
   }
 
@@ -72,7 +72,12 @@ export class ChatView {
     $('code').off();
   }
 
-  private updateHistory($container: JQuery<HTMLElement>, ...messages: DisplayMessage[]) {
+  // `spoken` overrides what's read out for the bot's message
+  private updateHistory(
+    $container: JQuery<HTMLElement>,
+    messages: DisplayMessage[],
+    spoken?: { text?: string; speaker?: Speaker }
+  ) {
     this.prepareHistory($container);
 
     for (const message of messages) {
@@ -88,7 +93,8 @@ export class ChatView {
           $botContainer.append($html); // add to page
 
           this.addListeners();
-          this.speech.speakBot($html.text()); // read it as displayed
+          // read it as displayed, unless told otherwise
+          this.speech.speak(spoken?.text ?? $html.text(), spoken?.speaker ?? 'bot');
         }
 
         const fadeTo = message.format === 'user' ? 0 : 1200;
@@ -145,7 +151,10 @@ export class ChatView {
         // speech commands are handled in the page and never reach the bot
         this.$userText.val('');
         this.$error.empty();
-        this.updateHistory(this.$history, userMessage, { format: 'markdown', message: speechReply });
+        this.updateHistory(this.$history, [userMessage, { format: 'markdown', message: speechReply.message }], {
+          text: speechReply.spoken,
+          speaker: speechReply.speaker,
+        });
         return undefined;
       }
 
@@ -154,7 +163,7 @@ export class ChatView {
         if (/^help$/i.test(messageText.trim()) && response.format === 'markdown') {
           response = { ...response, message: `${response.message}\n\n${SPEECH_HELP}` };
         }
-        this.updateHistory(this.$history, message, response);
+        this.updateHistory(this.$history, [message, response]);
       });
       return undefined;
     };
