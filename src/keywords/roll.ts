@@ -8,7 +8,7 @@ export default class RollResponder extends CKeywordResponder {
 
   public constructor(input: string) {
     super(input);
-    this.setName('roll');
+    this.setName('roll').setDescription('Roll a 20-sided die, or `roll 6` for a 6-sided one.');
     this.sides = DEFAULT_SIDES;
   }
 

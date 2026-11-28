@@ -3,9 +3,11 @@ import Alien from './alien';
 import CoinFlip from './coinflip';
 import Help from './help';
 import Joke from './joke';
+import MarioFact from './mariofact';
 import Name from './name';
 import Ninjafact from './ninjafact';
 import Play from './play';
+import PokemonFact from './pokemonfact';
 import Random from './random';
 import Remember from './remember';
 import Repeat from './repeat';
@@ -23,9 +25,11 @@ export function getResponders(): ResponderSet {
     coinflip: CoinFlip,
     help: Help,
     joke: Joke,
+    mariofact: MarioFact,
     name: Name,
     ninjafact: Ninjafact,
     play: Play,
+    pokemonfact: PokemonFact,
     random: Random,
     remember: Remember,
     repeat: Repeat,

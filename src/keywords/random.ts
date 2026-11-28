@@ -8,7 +8,7 @@ export default class RandomResponder extends CKeywordResponder {
 
   public constructor(input: string, { chat }: { chat: Session }) {
     super(input);
-    this.setName('random');
+    this.setName('random').setDescription('Hear a random joke or fact.');
 
     this.getRandomResponder = async () => {
       const responders = getResponders();

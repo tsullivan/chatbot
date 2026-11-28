@@ -5,7 +5,7 @@ import { sample } from 'lodash';
 export default class RememberResponder extends CKeywordResponder {
   public constructor(input: string, { chat }: { chat: Session }) {
     super(input);
-    this.setName('remember');
+    this.setName('remember').setDescription('I\'ll remind you of something you said.');
     this.getResponse = async () => {
       const history = chat.getUserHistory();
       const thingSaid = String(sample(history)).trim();

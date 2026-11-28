@@ -115,6 +115,11 @@ export class Speech {
     return this.settings.muted;
   }
 
+  // one "`command`: description" line per speech command, for `help`
+  public helpLines(): string[] {
+    return SPEECH_COMMANDS.map((command) => HELP[command]);
+  }
+
   public speakUser(text: string) {
     this.cancel();
     this.speak(text, 'user');

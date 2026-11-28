@@ -3,23 +3,25 @@
 exports[`Keywords should help 1`] = `
 "Here are keywords you can use:
 
-- \`alien\`
-- \`coinflip\`
-- \`help\`
-- \`joke\`
-- \`name\`
-- \`ninjafact\`
-- \`play\`
-- \`random\`
-- \`remember\`
-- \`repeat\`
-- \`roll\`
-- \`say\`
-- \`score\`
-- \`starwarsfact\`
-- \`superherofact\`
-- \`what\`
-- \`worldfact\`"
+- \`alien\`: Hear a joke or fact in alien talk.
+- \`coinflip\`: Flip a coin.
+- \`help\`: Show this list. Type \`help <keyword>\` to learn more about one.
+- \`joke\`: Hear a joke. Type \`joke 3\` to hear joke number 3.
+- \`mariofact\`: Hear a fact about Mario and his friends.
+- \`name\`: Tell me your name again.
+- \`ninjafact\`: Hear a fact about ninjas.
+- \`play\`: Play a game. Type \`play\` to see the games.
+- \`pokemonfact\`: Hear a fact about Pokémon.
+- \`random\`: Hear a random joke or fact.
+- \`remember\`: I'll remind you of something you said.
+- \`repeat\`: Say something lots of times, like \`repeat 3 hello\`.
+- \`roll\`: Roll a 20-sided die, or \`roll 6\` for a 6-sided one.
+- \`say\`: Make me say something, like \`say hello\`.
+- \`score\`: See your average score from the games you've played.
+- \`starwarsfact\`: Hear a fact about Star Wars.
+- \`superherofact\`: Hear a fact about superheroes.
+- \`what\`: Hear what I said last.
+- \`worldfact\`: Hear a fact about the world."
 `;
 
 exports[`Keywords should name 1`] = `"I think your name is Tim. What is it really?"`;

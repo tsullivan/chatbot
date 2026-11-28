@@ -6,7 +6,7 @@ export default class RepeatResponder extends CKeywordResponder {
 
   public constructor(input: string) {
     super(input);
-    this.setName('repeat');
+    this.setName('repeat').setDescription('Say something lots of times, like `repeat 3 hello`.');
     this.phrase = null;
   }
 

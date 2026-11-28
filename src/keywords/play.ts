@@ -9,7 +9,7 @@ export default class GameResponder extends CKeywordResponder {
 
   public constructor(input: string, options: ResponderOptions) {
     super(input, options);
-    this.setName('play');
+    this.setName('play').setDescription('Play a game. Type `play` to see the games.');
     this.games = options.gameSet;
 
     this.getResponse = async () => {

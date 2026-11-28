@@ -6,6 +6,7 @@ describe('run_dictionary', () => {
     expect(Object.keys(dictionary)).toEqual([
       'jokes',
       'ninjafacts',
+      'mariofacts',
       'pokemonfacts',
       'starwarsfacts',
       'superherofacts',

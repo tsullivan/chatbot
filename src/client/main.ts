@@ -5,6 +5,7 @@ import { ChatClient } from './chat_client';
 import { ChatView } from './chat_view';
 import { HistoryRecaller } from './history_recaller';
 import { Speech } from './speech';
+import { Timers } from './timers';
 
 function getStorage(): Storage | null {
   try {
@@ -30,7 +31,9 @@ $(() => {
     Utterance: 'SpeechSynthesisUtterance' in window ? window.SpeechSynthesisUtterance : undefined,
     storage,
   });
-  new ChatView(client, $userText, $history, $error, historyRecaller, speech);
+  // `view` is only used when a timer goes off, after it has been created
+  const timers = new Timers({ onFire: (text) => view.announce(text) });
+  const view = new ChatView(client, $userText, $history, $error, historyRecaller, speech, [speech, timers]);
 
   $userText.trigger('focus');
 

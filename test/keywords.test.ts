@@ -37,6 +37,32 @@ describe('Keywords', () => {
     expect(body2.message).toMatchSnapshot();
   });
 
+  test('should tell Mario and Pokémon facts', async () => {
+    await handshake();
+    // the facts are mad-libbed at random, so check the prefix and that a fact follows
+    for (const [message, prefix] of [
+      ['mariofact 2', 'Here is Mario fact number 2:\n'],
+      ['mariofact 11', 'Here is Mario fact number 11:\n'],
+      ['pokemonfact 3', 'Here is Pokémon fact number 3:\n'],
+    ]) {
+      const { body } = await send(message);
+      expect(body.message.startsWith(prefix)).toBe(true);
+      expect(body.message.length).toBeGreaterThan(prefix.length + 20);
+      expect(body.message).not.toContain('undefined');
+    }
+
+    for (const message of ['mariofact', 'pokemonfact']) {
+      const { body } = await send(message);
+      expect(body.message).toMatch(/^Here is (Mario|Pokémon) fact number \d+:\n\S/);
+    }
+  });
+
+  test('should explain a keyword', async () => {
+    await handshake();
+    const { body } = await send('help mariofact');
+    expect(body.message).toEqual('Type `mariofact`, or `mariofact <some number>`, and see what happens...');
+  });
+
   test('should name', async () => {
     await handshake();
 

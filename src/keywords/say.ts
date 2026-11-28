@@ -5,7 +5,7 @@ export default class SayResponder extends CKeywordResponder {
 
   public constructor(input: string) {
     super(input);
-    this.setName('say');
+    this.setName('say').setDescription('Make me say something, like `say hello`.');
     this.thingToSay = null;
   }
 

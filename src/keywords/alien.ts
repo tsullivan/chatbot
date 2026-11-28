@@ -72,7 +72,7 @@ export default class AlienResponder extends CKeywordResponder {
 
   public constructor(input: string, { chat }: { chat?: Session } = {}) {
     super(input);
-    this.setName('alientalk');
+    this.setName('alientalk').setDescription('Hear a joke or fact in alien talk.');
 
     this.getRandomResponder = async () => {
       const responders = getResponders();

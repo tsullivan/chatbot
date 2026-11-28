@@ -4,7 +4,7 @@ import { Session } from '../bot';
 export default class WhatResponder extends CKeywordResponder {
   public constructor(input: string, { chat }: { chat: Session }) {
     super(input);
-    this.setName('what');
+    this.setName('what').setDescription('Hear what I said last.');
 
     this.getResponse = async () => {
       let prevMessage;

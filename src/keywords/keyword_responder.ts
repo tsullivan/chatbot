@@ -20,10 +20,12 @@ export interface ResponderSet {
 export class KeywordResponder {
   protected input: string;
   private name: string | null;
+  private description: string;
   private format: ResponseFormat;
 
   public constructor(input: string | null, { format }: { format?: ResponseFormat } = {}) {
     this.name = null;
+    this.description = '';
     this.input = input;
     this.format = format || 'markdown';
   }
@@ -34,6 +36,15 @@ export class KeywordResponder {
   }
   public getName() {
     return this.name;
+  }
+
+  // one short line for the `help` list
+  public setDescription(description: string) {
+    this.description = description;
+    return this;
+  }
+  public getDescription() {
+    return this.description;
   }
 
   public getFormat() {

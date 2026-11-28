@@ -19,6 +19,19 @@
     "${noun:Ninja}s can ${verb:do karate} like Hai Ya! Ka Pow!",
     "${noun:Ninja}s are always ${adjective:black}, and they can ${verb:camouflage} in the ${noun:darkness} because they are ${adjective:black}."
   ],
+  "mariofacts": [
+    "${noun:Mario} is a ${adjective:talented plumber} who can ${verb:shoot} ${noun:fireball}s out of his ${noun:hand}s in alternate dimensions with a ${noun:special flower} and known for rescuing ${noun:Peach} from the clutches of ${noun:Bowser}.",
+    "${noun:Luigi} is Mario's cowardly ${noun:brother} who is known for his high ${verb:jump}, fearful expression, tallness, and running slightly faster than Mario. He also doesn't get enough ${noun:respect}.",
+    "${noun:Toad} is a Mario's friend who has a ${noun:mushroom hat} and can run very fast. In New Super Mario Bros. Wii, he is always ${verb:getting kidnapped}.",
+    "${noun:Bowser} is Mario's ${noun:arch nemesis} since 1981. He is known for Capturing ${noun:Princess Peach} and his goons.",
+    "${noun:Goomba}s are Mario's ${noun:first enemy} in ${noun:every Mario game except for Super Mario 3d Land}, which is a Cheep Cheep. That's literally all about them.",
+    "${noun:Koopa}s come in 3 different ways. Red shell, Green shell, and Dry Bones. They are known for the ${noun:infinite lives trick} in Super Mario Bros. in ${noun:world 1-1}.",
+    "${noun:Cappy} is Mario's friend in Super Mario Odessey. He can possess enemies, even Bowser!! When Mario throws cappy without hitting anything, he immediantly comes back.",
+    "${noun:Luma} is Mario's friend in Mario Galaxy. It was raised by Princess Rosalina, and it can destroy stone!! Pretty stong for a baby.",
+    "${noun:Yoshi} is Mario's cheerful dinosaur parent brung joy since he was a baby, and in 1992. Wait, he's a DINOSAUR PARENT??? No wonder Mario can be strange sometimes.",
+    "${noun:Paper Mario} is known for his hammer, 2d in 3d, and everyone's favorite Paper Mario, Paper Mario and the Oragami king.",
+    "${noun:Princess Peach} can ${verb:sometimes be confused with Princess Toadstool}, but get this, Toadstool was BEFORE Peach which first came in Super Mario 64."
+  ],
   "pokemonfacts": [
     "There's ${noun:a Pokemon} with ${noun:laser}s on his ${noun:back} and he can ${verb:shoot}. He has ${noun:laser}s on his ${noun:hand}s as well. His ${noun:eye}s don't have ${noun:laser}s.",
     "${noun:Pikachu} is ${adjective:really good}. He gets ${noun:fire}, meaning he can ${verb:shoot fire} out of his hands. He gets ${noun:laser eyes}. If someone ${verb:touches} him, they get ${adjective:electrocuted}.",

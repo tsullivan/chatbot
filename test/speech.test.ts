@@ -285,6 +285,20 @@ describe('Speech', () => {
     });
   });
 
+  it('has a help line for each speech command', () => {
+    const { speech } = setup();
+    const lines = speech.helpLines();
+    expect(lines.map((line) => line.match(/^`([a-z_]+)`: \S/)?.[1])).toEqual([
+      'mute',
+      'unmute',
+      'voice',
+      'voices',
+      'set_voice',
+      'reset_voices',
+    ]);
+    expect(lines[0]).toEqual(message(speech, 'help mute'));
+  });
+
   it('answers help for speech commands only', () => {
     const { speech } = setup();
     expect(message(speech, 'help mute')).toMatch(/^`mute`:/);

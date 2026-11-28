@@ -3,10 +3,13 @@ import type { ChatClient } from './chat_client';
 import type { ChatResponse, UserFormat } from '../types';
 import type { HistoryRecaller } from './history_recaller';
 import { DisplayMessage, formatMessage } from './message_formatter';
-import { SPEECH_COMMANDS } from './speech';
 import type { Speaker, Speech } from './speech';
 
-const SPEECH_HELP = `Speech commands: ${SPEECH_COMMANDS.map((c) => `\`${c}\``).join(', ')}`;
+// Commands handled in the page (speech, timers) that never reach the bot
+export interface PageCommands {
+  handleCommand(input: string): { message: string; spoken?: string; speaker?: Speaker } | null;
+  helpLines(): string[];
+}
 
 /*
  * The chat UI (formerly public/js/ajax.js). Same behavior, except messages go
@@ -19,7 +22,8 @@ export class ChatView {
     private readonly $history: JQuery<HTMLElement>,
     private readonly $error: JQuery<HTMLElement>,
     private readonly historyRecaller: HistoryRecaller,
-    private readonly speech: Speech
+    private readonly speech: Speech,
+    private readonly pageCommands: PageCommands[]
   ) {
     $('#chat').on('submit', this.handleSubmit());
 
@@ -104,6 +108,11 @@ export class ChatView {
     }
   }
 
+  // A bot message that isn't a reply, e.g. a timer going off
+  public announce(text: string) {
+    this.updateHistory(this.$history, [{ format: 'markdown', message: `⏰ ${text}` }], { text });
+  }
+
   public showError(err: unknown) {
     console.error(err);
 
@@ -130,6 +139,12 @@ export class ChatView {
     );
   }
 
+  // the page's own commands, in the same "- `command`: description" form as the bot's help
+  private pageCommandsHelp() {
+    const lines = this.pageCommands.flatMap((commands) => commands.helpLines()).map((line) => `- ${line}`);
+    return `Speech and timer commands:\n\n${lines.join('\n')}`;
+  }
+
   private handleSubmit() {
     return (e: JQuery.SubmitEvent) => {
       e.preventDefault();
@@ -146,14 +161,20 @@ export class ChatView {
       this.speech.speakUser(messageText);
 
       const userMessage: DisplayMessage = { format: 'user', message: messageText };
-      const speechReply = this.speech.handleCommand(messageText);
-      if (speechReply !== null) {
-        // speech commands are handled in the page and never reach the bot
+      let pageReply: ReturnType<PageCommands['handleCommand']> = null;
+      for (const commands of this.pageCommands) {
+        pageReply = commands.handleCommand(messageText);
+        if (pageReply !== null) {
+          break;
+        }
+      }
+      if (pageReply !== null) {
+        // page commands are handled here and never reach the bot
         this.$userText.val('');
         this.$error.empty();
-        this.updateHistory(this.$history, [userMessage, { format: 'markdown', message: speechReply.message }], {
-          text: speechReply.spoken,
-          speaker: speechReply.speaker,
+        this.updateHistory(this.$history, [userMessage, { format: 'markdown', message: pageReply.message }], {
+          text: pageReply.spoken,
+          speaker: pageReply.speaker,
         });
         return undefined;
       }
@@ -161,7 +182,7 @@ export class ChatView {
       this.sendMessage(messageText, 'user', (message, response) => {
         this.$userText.val('');
         if (/^help$/i.test(messageText.trim()) && response.format === 'markdown') {
-          response = { ...response, message: `${response.message}\n\n${SPEECH_HELP}` };
+          response = { ...response, message: `${response.message}\n\n${this.pageCommandsHelp()}` };
         }
         this.updateHistory(this.$history, [message, response]);
       });

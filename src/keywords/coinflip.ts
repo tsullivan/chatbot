@@ -4,7 +4,7 @@ import {KeywordResponder as CKeywordResponder} from './keyword_responder';
 export default class CoinFlipResponder extends CKeywordResponder {
   public constructor(input: string) {
     super(input);
-    this.setName('coinflip');
+    this.setName('coinflip').setDescription('Flip a coin.');
   }
 
   public testMatch(input: string) {

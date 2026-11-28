@@ -3,7 +3,7 @@ import { DictionaryResponder } from './dictionary';
 export default class SuperHeroFactResponder extends DictionaryResponder {
   public constructor(input: string) {
     super(input);
-    this.setName('superherofact').setDictionary('superherofacts');
+    this.setName('superherofact').setDescription('Hear a fact about superheroes.').setDictionary('superherofacts');
   }
 
   public testMatch(input: string) {

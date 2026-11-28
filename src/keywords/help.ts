@@ -4,7 +4,7 @@ import { getResponders } from './';
 export default class HelpResponder extends CKeywordResponder {
   public constructor(input: string) {
     super(input);
-    this.setName('help');
+    this.setName('help').setDescription('Show this list. Type `help <keyword>` to learn more about one.');
   }
 
   public testMatch(input: string) {
@@ -30,7 +30,10 @@ export default class HelpResponder extends CKeywordResponder {
       }
     }
 
-    const items = usableResponders.map((text) => `\n- \`${text}\``);
+    const items = usableResponders.map((key) => {
+      const description = new responders[key](null, {}).getDescription();
+      return description ? `\n- \`${key}\`: ${description}` : `\n- \`${key}\``;
+    });
     return `Here are keywords you can use:\n${items.join('')}`;
   }
 }

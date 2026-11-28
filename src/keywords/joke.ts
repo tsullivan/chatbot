@@ -3,7 +3,7 @@ import { DictionaryResponder } from './dictionary';
 export default class JokeResponder extends DictionaryResponder {
   public constructor(input: string) {
     super(input);
-    this.setName('joke').setDictionary('jokes');
+    this.setName('joke').setDescription('Hear a joke. Type `joke 3` to hear joke number 3.').setDictionary('jokes');
   }
 
   public testMatch(input: string) {
